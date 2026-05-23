@@ -16,7 +16,8 @@ class PocketBookReadwiseSync:
         self.readwise_token = readwise_token
         self.cache_file = cache_file
         self.cache = self._load_cache()
-        self.pocketbook_path = Path("/Volumes/PB700K3/Notes")
+        local_notes = Path("./Notes")
+        self.pocketbook_path = local_notes if local_notes.exists() else Path("/Volumes/PB700K3/Notes")
         self.readwise_url = "https://readwise.io/api/v2/highlights/"
         self.processed_files = []  # Track files processed during sync
         
